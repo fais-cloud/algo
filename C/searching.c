@@ -17,7 +17,6 @@ int binarySearch(int arr[], int length, int value) {
 
   while (low <= high) {
     int middle = (low + high) / 2;
-    printf("Checking index %d (value %d)\n", middle, arr[middle]);
 
     if (arr[middle] == value) {
       return middle;     // Found it
