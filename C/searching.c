@@ -65,4 +65,13 @@ int main() {
       printf("\nangka tidak ditemukan\n");
     }
 
+    // Menghitung ukuran memori (Bytes)
+    size_t memoriArray = sizeof(numbers);
+    size_t memoriLinear = sizeof(int);       // Variabel: i
+    size_t memoriBinary = 3 * sizeof(int);   // Variabel: low, high, mid
+      
+    printf("Memori Dataset Array : %zu Bytes\n", memoriArray);
+    printf("Memori Tambahan Linear Search : %zu Bytes (O(1))\n", memoriLinear);
+    printf("Memori Tambahan Binary Search : %zu Bytes (O(1))\n", memoriBinary);
+
 }
