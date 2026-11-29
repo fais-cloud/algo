@@ -25,7 +25,6 @@ int binarySearch(int arr[], int n, int target) {
       high = mid - 1;
     }
   }
-
   return -1;
 }
 
@@ -63,6 +62,5 @@ int main() {
     printf("%d\t| %.4f\t| %.4f\t| %lu Bytes\n", 
          n, timeLinear, timeBinary, n * sizeof(int));
   }
-  
   return 0;
 }
