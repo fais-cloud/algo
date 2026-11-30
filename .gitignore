@@ -14,3 +14,17 @@ c/output/
 
 c/punya_orang/
 **/punya_orang/
+
+# Python
+**/venv/
+**/.venv/
+**/.ipynb_checkpoints/
+
+# PHP
+**/vendor/
+
+# Rahasia & Database Lokal
+.env
+*.env
+*.sqlite
+*.db
