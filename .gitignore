@@ -11,3 +11,6 @@ c/*
 !c/*.c
 !c/*.h
 !c/*/
+
+c/punya_orang/
+**/punya_orang/
