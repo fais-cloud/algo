@@ -34,7 +34,7 @@ int main() {
   int loop = 100000;
 
   printf("\nN Data\t| Linear (ms)\t| Binary (ms)\t| Memori Terpakai\n");
-  printf("-----------------------------------------------------------------\n");
+  printf("---------------------------------------------------------\n");
 
   for (int s = 0; s < 3; s++) {
     int n = sizes[s];
