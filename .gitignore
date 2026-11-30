@@ -1,16 +1,16 @@
 __pycache__/
 *.pyc
-C/output/
 
-# Abaikan semua folder output hasil compile
-c/output/
-**/output/
-
-# Abaikan file executable / hasil compile di Linux (tanpa ekstensi)
+# Abaikan semua file hasil compile di folder c, kecuali kode sumber & sub-folder
 c/*
 !c/*.c
 !c/*.h
 !c/*/
+
+# Abaikan folder output (wajib ditaruh paling bawah)
+c/output/
+**/output/
+
 
 c/punya_orang/
 **/punya_orang/
