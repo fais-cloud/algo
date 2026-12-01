@@ -1,64 +1,68 @@
 #include <stdio.h>
 #include <time.h>
 
+int ukuran[] = {30, 40, 50};
+int n_ukuran = sizeof(ukuran) / sizeof(ukuran[0]);
+int data[300];
+int target = 20;
+int loop = 100000;
+
 int linearSearch(int arr[], int n, int target) {
   for (int i = 0; i < n; i++) {
-    if (arr[i] == target) {
-      return i;
-    }
+    if (arr[i] == target) return i;
   }
   return -1;
 }
 
 int binarySearch(int arr[], int n, int target) {
-  int low = 0;
-  int high = n - 1;
+  int kiri = 0;
+  int kanan = n - 1;
 
-  while (low <= high) {
-    int mid = (low + high) / 2;
+  while (kiri <= kanan) {
+    int tengah = (kiri + kanan) / 2;
 
-    if (arr[mid] == target) {
-      return mid;
-    } else if (arr[mid] < target) {
-      low = mid + 1;
+    if (arr[tengah] == target) {
+      return tengah;
+    } else if (arr[tengah] < target) {
+      kiri = tengah + 1;
     } else {
-      high = mid - 1;
+      kanan = tengah - 1;
     }
   } 
   return -1;
 }
 
 int main() {
-  int ukuran[] = {30, 40, 50};
-  int data[300];
-  int loop = 100000;
-
   printf("\nN Data\t| Linear (ms)\t| Binary (ms)\t| Memori Terpakai\n");
   printf("---------------------------------------------------------\n");
 
-  for (int s = 0; s < 3; s++) {
+  for (int s = 0; s < n_ukuran; s++) {
     int n = ukuran[s];
 
     for (int i = 0; i < n; i++) {
       data[i] = (i + 1) * 2;
     }
 
-    int target = 30;
+    clock_t mulai, selesai;
 
-    clock_t mulai = clock();
+    mulai = clock();
     for (int i = 0; i < loop; i++) {
       linearSearch(data, n, target);
     }
-    double waktuLinear = ((double)(clock() - mulai) / CLOCKS_PER_SEC) * 1000.0;
+    selesai = clock();
+    double waktuLinear = ((double)(selesai - mulai) / CLOCKS_PER_SEC) * 1000.0;
 
     mulai = clock();
     for (int i = 0; i < loop; i++) {
       binarySearch(data, n, target);
     }
-    double waktuBinary = ((double)(clock() - mulai) / CLOCKS_PER_SEC) * 1000.0;
+    selesai = clock();
+    double waktuBinary = ((double)(selesai - mulai) / CLOCKS_PER_SEC) * 1000.0;
 
     printf("%d\t| %.4f\t| %.4f\t| %lu Bytes\n", 
          n, waktuLinear, waktuBinary, n * sizeof(int));
   }
+  printf("\n");
+  
   return 0;
 }

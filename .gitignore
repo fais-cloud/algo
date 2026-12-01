@@ -11,9 +11,8 @@ c/*
 c/output/
 **/output/
 
-
-c/punya_orang/
-**/punya_orang/
+c/unsave/
+**/unsave/
 
 # Python
 **/venv/
