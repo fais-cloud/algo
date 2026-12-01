@@ -29,7 +29,7 @@ int binarySearch(int arr[], int n, int target) {
 }
 
 int main() {
-  int ukuran[] = {100, 200, 300};
+  int ukuran[] = {30, 40, 50};
   int data[300];
   int loop = 100000;
 
@@ -40,10 +40,10 @@ int main() {
     int n = ukuran[s];
 
     for (int i = 0; i < n; i++) {
-      data[i] = (i + 1) * 10;
+      data[i] = (i + 1) * 2;
     }
 
-    int target = data[n - 1];
+    int target = 30;
 
     clock_t mulai = clock();
     for (int i = 0; i < loop; i++) {
