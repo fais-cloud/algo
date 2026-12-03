@@ -1,9 +1,9 @@
 #include <stdio.h>
 #include <time.h>
 
-int ukuran[] = {30, 40, 50};
+int ukuran[] = {50, 100, 150};
 int n_ukuran = sizeof(ukuran) / sizeof(ukuran[0]);
-int data[50];
+int data[150];
 int loop = 100000;
 
 int linearSearch(int arr[], int n, int target) {
@@ -42,7 +42,7 @@ int main() {
       data[i] = (i + 1) * 10;
     }
 
-    int target = 100;
+    int target = 500;
     clock_t mulai, selesai;
 
     mulai = clock();
