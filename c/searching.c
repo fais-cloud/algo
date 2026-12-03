@@ -62,7 +62,6 @@ int main() {
     printf("%d\t| %.4f\t| %.4f\t| %lu Bytes\n", 
          n, waktuLinear, waktuBinary, n * sizeof(int));
   }
-  printf("\n");
   
   return 0;
 }
