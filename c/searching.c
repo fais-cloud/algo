@@ -1,67 +1,74 @@
 #include <stdio.h>
 #include <time.h>
 
-int ukuran[] = {50, 100, 150};
-int n_ukuran = sizeof(ukuran) / sizeof(ukuran[0]);
-int data[150];
-int loop = 100000;
-
 int linearSearch(int arr[], int n, int target) {
-  for (int i = 0; i < n; i++) {
-    if (arr[i] == target) return i;
-  }
-  return -1;
+    for (int i = 0; i < n; i++) {
+        if (arr[i] == target) return i;
+    } 
+    return -1;
 }
 
 int binarySearch(int arr[], int n, int target) {
-  int kiri = 0;
-  int kanan = n - 1;
+    int kiri = 0;
+    int kanan =  n - 1;
 
-  while (kiri <= kanan) {
-    int tengah = (kiri + kanan) / 2;
+    while (kiri <= kanan) {
+        int tengah = (kiri + kanan) / 2;
 
-    if (arr[tengah] == target) {
-      return tengah;
-    } else if (arr[tengah] < target) {
-      kiri = tengah + 1;
-    } else {
-      kanan = tengah - 1;
+        if (arr[tengah] == target) {
+            return tengah;
+        } else if (arr[tengah] < target) {
+            kiri = tengah + 1;
+        } else {
+            kanan = tengah - 1;
+        }
     }
-  } 
-  return -1;
+    return -1;
 }
 
-int main() {
-  printf("\nN Data\t| Linear (ms)\t| Binary (ms)\t| Memori Terpakai\n");
-  printf("---------------------------------------------------------\n");
-
-  for (int s = 0; s < n_ukuran; s++) {
-    int n = ukuran[s];
-
+void isiData(int arr[], int n) {
     for (int i = 0; i < n; i++) {
-      data[i] = (i + 1) * 10;
+        arr[i] = (i + 1) * 10; 
     }
+}
 
-    int target = 500;
+void ujiData(int arr[], int n, int target, int ulang) {
     clock_t mulai, selesai;
 
     mulai = clock();
-    for (int i = 0; i < loop; i++) {
-      linearSearch(data, n, target);
+    for (int i = 0; i < ulang; i++) {
+        linearSearch(arr, n, target);
     }
     selesai = clock();
-    double waktuLinear = ((double)(selesai - mulai) / CLOCKS_PER_SEC) * 1000.0;
+    double waktuLinear = ((double)(selesai - mulai) / CLOCKS_PER_SEC) * 1000;
 
     mulai = clock();
-    for (int i = 0; i < loop; i++) {
-      binarySearch(data, n, target);
+    for (int i = 0; i < ulang; i++) {
+        binarySearch(arr, n, target);
     }
     selesai = clock();
-    double waktuBinary = ((double)(selesai - mulai) / CLOCKS_PER_SEC) * 1000.0;
+    double waktuBinary = ((double)(selesai - mulai) / CLOCKS_PER_SEC) * 1000;
 
-    printf("%d\t| %.4f\t| %.4f\t| %lu Bytes\n", 
-         n, waktuLinear, waktuBinary, n * sizeof(int));
-  }
-  
-  return 0;
+    printf("%d\t| %.4f\t| %.4f\t| %lu Bytes\n", n, waktuLinear, waktuBinary, n * sizeof(int));
+}
+
+int main() {
+    int data1[100];
+    int data2[200];
+    int data3[300];
+    int target = 200;
+    int ulang = 100000;
+
+    isiData(data1, 100);
+    isiData(data2, 200);
+    isiData(data3, 300);
+
+    printf("\nN Data\t| Linear (ms)\t| Binary (ms)\t| Memori Terpakai\n");
+    printf("-------------------------------------------------------\n");
+
+    ujiData(data1, 100, target, ulang);
+    ujiData(data2, 200, target, ulang);
+    ujiData(data3, 300, target, ulang);
+
+    return 0;
 }
