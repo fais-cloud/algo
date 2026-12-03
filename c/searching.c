@@ -10,7 +10,7 @@ int linearSearch(int arr[], int n, int target) {
 
 int binarySearch(int arr[], int n, int target) {
     int kiri = 0;
-    int kanan =  n - 1;
+    int kanan = n - 1;
 
     while (kiri <= kanan) {
         int tengah = (kiri + kanan) / 2;
