@@ -56,16 +56,12 @@ int main() {
     int data1[100];
     int data2[200];
     int data3[300];
-    int data4[400];
-    int data5[500];
     int target = 200;
     int ulang = 100000;
 
     isiData(data1, 100);
     isiData(data2, 200);
     isiData(data3, 300);
-    isiData(data4, 400);
-    isiData(data5, 500);
 
     printf("\nN Data\t| Linear (ms)\t| Binary (ms)\t| Memori Terpakai\n");
     printf("-------------------------------------------------------\n");
@@ -73,8 +69,6 @@ int main() {
     ujiData(data1, 100, target, ulang);
     ujiData(data2, 200, target, ulang);
     ujiData(data3, 300, target, ulang);
-    ujiData(data4, 400, target, ulang);
-    ujiData(data5, 500, target, ulang);
 
     return 0;
 }
