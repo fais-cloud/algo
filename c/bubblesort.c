@@ -1,32 +1,36 @@
 #include <stdio.h>
 
-void printArray(int arr[], int length) {
-  for (int i = 0; i < length; i++) {
-    printf("%d ", arr[i]);
-  }
-  printf("\n");
+void bubbleSort(int arr[], int n) {
+    for (int i = 0; i < n - 1; i++) {
+        for (int j = 0; i < n - i - 1; j++){
+            if (arr[j] > arr[j + 1]) {
+                int temp = arr[j];
+                arr[j] = arr[j + 1];
+                arr[j] = temp;
+
+            }
+        }
+    }       
+}
+
+void isiData(int arr[], int n) {
+    for (int i = 0; i < n; i++) {
+        arr[i] = (i + 1) * 10; 
+    }
 }
 
 int main() {
-  int numbers[] = {5, 3, 8, 1, 4};
-  int length = sizeof(numbers) / sizeof(numbers[0]);
+    int data[10];
+    int jumlah = sizeof(data) / sizeof(data[0]);
 
-  printf("Start:  ");
-  printArray(numbers, length);
+    isiData(data, jumlah);
+    bubbleSort(data, jumlah);
 
-  for (int i = 0; i < length - 1; i++) {
-    // Compare each pair of neighbors
-    for (int j = 0; j < length - 1 - i; j++) {
-      if (numbers[j] > numbers[j + 1]) {
-        // Swap them
-        int temp = numbers[j];
-        numbers[j] = numbers[j + 1];
-        numbers[j + 1] = temp;
-      }
+    printf("Hasil pengurutan: ");
+    for (int i = 0; i < jumlah; i++) {
+        printf("%d ", data[i]);
     }
-    printf("Pass %d: ", i + 1);
-    printArray(numbers, length);
-  }
+    printf("\n");
 
-  return 0;
+    return 0;
 }
