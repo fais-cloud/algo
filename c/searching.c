@@ -34,11 +34,11 @@ int main() {
   printf("\nN Data\t| Linear (ms)\t| Binary (ms)\t| Memori Terpakai\n");
   printf("---------------------------------------------------------\n");
 
-  //perulangan giliran ukuran data
+  //perulangan (luar) giliran ukuran data
   for (int s = 0; s < 3; s++) {
     int n = ukuran[s];
-    
-    //perulangan isi data per sesi
+
+    //perulangan (dalam) isi data per sesi
     for (int i = 0; i < n; i++) {
       data[i] = (i + 1) * 10;
     }
