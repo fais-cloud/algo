@@ -3,7 +3,7 @@
 
 int ukuran[] = {100, 200, 300};
 int data[300];
-int loop = 100000;
+int loop = 100000, target = 500;
 
 int linearSearch(int arr[], int n, int target) {
   for (int i = 0; i < n; i++) {
@@ -34,15 +34,15 @@ int main() {
   printf("\nN Data\t| Linear (ms)\t| Binary (ms)\t| Memori Terpakai\n");
   printf("---------------------------------------------------------\n");
 
-  //  
+  //perulangan giliran ukuran data
   for (int s = 0; s < 3; s++) {
     int n = ukuran[s];
-
+    
+    //perulangan isi data per sesi
     for (int i = 0; i < n; i++) {
       data[i] = (i + 1) * 10;
     }
 
-    int target = 500;
     clock_t mulai, selesai;
 
     mulai = clock();
@@ -59,8 +59,7 @@ int main() {
     selesai = clock();
     double waktuBinary = ((double)(selesai - mulai) / CLOCKS_PER_SEC) * 1000.0;
 
-    printf("%d\t| %.4f\t| %.4f\t| %lu Bytes\n", 
-         n, waktuLinear, waktuBinary, n * sizeof(int));
+    printf("%d\t| %.4f\t| %.4f\t| %lu Bytes\n",n , waktuLinear, waktuBinary, n * sizeof(int));
   }
   
   return 0;
