@@ -15,12 +15,9 @@ void bubbleSort(int arr[], int n) {
 }
 
 void isiData(int arr[], int n) {
-    // Mengatur bibit acak berdasarkan waktu saat ini agar angka selalu berubah
-    srand(time(NULL)); 
-    
+    srand(time(NULL)); // Mengatur bibit acak berdasarkan waktu saat ini agar angka selalu berubah
     for (int i = 0; i < n; i++) {
-        // Menghasilkan angka acak dari 1 sampai 100
-        arr[i] = (rand() % 100) + 1; 
+        arr[i] = (rand() % 100) + 1; // Menghasilkan angka acak dari 1 sampai 100
     }
 }
 
@@ -39,7 +36,6 @@ int main() {
 
     bubbleSort(data, jumlah);
 
-    // Menampilkan data sesudah diurutkan
     printf("Hasil pengurutan  : ");
     for (int i = 0; i < jumlah; i++) {
         printf("%d ", data[i]);
